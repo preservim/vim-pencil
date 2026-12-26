@@ -187,6 +187,10 @@ endf
 " args:
 "   'wrap': 'detect|off|hard|soft|toggle'
 fun! pencil#init(...) abort
+  " FileType can run before the plugin script, which sets the defaults.
+  if !exists('g:loaded_pencil')
+    runtime plugin/pencil.vim
+  en
   let l:args = a:0 ? a:1 : {}
 
   " flag to suspend autoformat for the next Insert
